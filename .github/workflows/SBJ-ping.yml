@@ -68,6 +68,21 @@ jobs:
               ;;
           esac
 
+      - name: Leitura real na tabela tb_category
+        run: |
+          http_code=$(curl -sS -o /dev/null -w "%{http_code}" \
+                --retry 3 --retry-delay 10 --retry-all-errors --max-time 30 \
+                -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+                -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+                "https://mstadxawqnnwhvfezfbd.supabase.co/rest/v1/tb_category?select=id&limit=1")
+
+          echo "Status HTTP: $http_code"
+
+          if [ "$http_code" != "200" ]; then
+            echo "::error::Leitura em tb_category falhou (HTTP $http_code). Verifique se o projeto no Supabase está pausado."
+            exit 1
+          fi
+
       - name: Resumo do Ping
         run: |
           echo "📋 ================================"
