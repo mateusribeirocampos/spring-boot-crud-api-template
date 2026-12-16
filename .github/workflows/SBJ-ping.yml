@@ -11,33 +11,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Ping Supabase Database
-        run: |
-          echo "🔄 Iniciando ping no Supabase..."
-          echo "Timestamp: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-          
-          # Faz uma requisição simples à API REST
-          response=$(curl -s -w "\n%{http_code}" \
-                -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-                -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-                "https://mstadxawqnnwhvfezfbd.supabase.co/rest/v1/")
-          
-          # Separa o corpo da resposta e o código HTTP
-          http_code=$(echo "$response" | tail -n1)
-          body=$(echo "$response" | head -n-1)
-          
-          echo "📊 Status HTTP: $http_code"
-          
-          # Verifica se a resposta foi bem-sucedida
-          if [[ "$http_code" =~ ^2[0-9][0-9]$ ]]; then
-            echo "✅ Supabase está ativo e respondendo!"
-            echo "Resposta: $body"
-          else
-            echo "⚠️ Resposta inesperada (código $http_code)"
-            echo "Resposta: $body"
-            # Não falha o job, apenas registra
-          fi
-
       - name: Ping específico na tabela tb_users
         run: |
           echo "🔍 Testando acesso à tabela tb_users..."
